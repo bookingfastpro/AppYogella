@@ -1,3 +1,4 @@
+import wordmark from '../assets/wordmark-yogella.webp'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../lib/AuthContext'
 import { useNotifications } from '../lib/hooks'
@@ -25,7 +26,7 @@ export function TabBar() {
   return (
     <nav className="tabbar" aria-label="Navigation principale">
       {/* Visible uniquement quand la barre devient un rail latéral. */}
-      <div className="tabbar-brand">Yogella</div>
+      <img className="tabbar-brand" src={wordmark} alt="Yogella" />
       <div className="tabs">
         {TABS.map(({ to, label, Icon, also }) => {
           const badge = to === '/home' && unread > 0

@@ -2,18 +2,36 @@
    Claude Design handoff (project/_ds/organic-…/styles.css). Source of truth
    for color/spacing/radius/shadow — never hard-code a hex or px value these
    tokens already carry. */
-@import url('https://fonts.googleapis.com/css2?family=Caprasimo:wght@400&family=Cormorant+Garamond:wght@300;400&family=Figtree:wght@300;400;500;600;700&display=swap');
+/* Textes : Jost (charte). Regular pour lire ; Medium pour boutons et légendes —
+   toute graisse demandée au-delà de 500 retombe sur Medium, jamais de gras. */
+@font-face {
+  font-family: "Jost"; src: url('../assets/fonts/Jost-Regular.ttf') format('truetype');
+  font-weight: 100 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Jost"; src: url('../assets/fonts/Jost-Medium.ttf') format('truetype');
+  font-weight: 500 900; font-style: normal; font-display: swap;
+}
+
+/* Titres : Playfair Display Medium (charte). Une seule graisse, jamais d'italique ni de gras. */
+@font-face {
+  font-family: "Playfair Display"; src: url('../assets/fonts/PlayfairDisplay-Medium.ttf') format('truetype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
 
 :root {
   /* Palette de la maquette : fond pêche crème, cartes blanc chaud aux ombres
      teintées, terracotta pour la marque et les actions, sauge pour les statuts
      « actif ». */
-  --color-bg: #fcefe4;
-  --color-bg-gradient: linear-gradient(180deg, #fdf4eb 0%, #fcefe4 45%, #f9e7d8 100%);
+  --color-bg: #f7e9db;
+  --color-bg-gradient: none;
   --color-surface: #f8eadf;
-  --color-text: #2a201b;
-  --color-accent: #c95d33;
+  --color-text: #4e362a;
+  --color-accent: #a85432;
   --color-accent-2: #7a8a5e;
+  /* Étiquettes, durées, repères de contenu. */
+  --color-label: #2e5168;
+  --color-label-bg: #e2e9ef;
   --color-divider: color-mix(in srgb, #9a6440 13%, transparent);
 
   --color-neutral-100: #fffaf6;
@@ -23,20 +41,20 @@
   --color-neutral-500: #a8968a;
   --color-neutral-600: #85776c;
   --color-neutral-700: #675b52;
-  --color-neutral-800: #4a3f38;
+  --color-neutral-800: #4e362a;
   --color-neutral-900: #2e2620;
 
   --color-accent-100: #fdeee4;
   --color-accent-200: #fbdfcf;
   --color-accent-300: #f5c4a8;
   --color-accent-400: #ec9b73;
-  --color-accent-500: #d96c41;
-  --color-accent-600: #c65a31;
-  --color-accent-700: #b54d27;
-  --color-accent-800: #933d1f;
+  --color-accent-500: #bd6a45;
+  --color-accent-600: #b25c39;
+  --color-accent-700: #a85432;
+  --color-accent-800: #8c4428;
   --color-accent-900: #5e2714;
   /* Dégradé des actions principales (boutons, lecture, onglet actif). */
-  --gradient-accent: linear-gradient(145deg, #d8693d 0%, #c2552c 55%, #b04824 100%);
+  --gradient-accent: none;
   --shadow-card: 0 1px 2px color-mix(in srgb, #8a5232 6%, transparent), 0 8px 24px -12px color-mix(in srgb, #8a5232 20%, transparent);
 
   --color-accent-2-100: #eef3e5;
@@ -49,9 +67,9 @@
   --color-accent-2-800: #3d472b;
   --color-accent-2-900: #272e1b;
 
-  --font-heading: "Caprasimo", system-ui, sans-serif;
-  --font-heading-weight: 400;
-  --font-body: "Figtree", system-ui, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-heading-weight: 500;
+  --font-body: "Jost", system-ui, sans-serif;
 
   --space-1: 4.4px;
   --space-2: 8.8px;
@@ -83,6 +101,8 @@ body {
   background: var(--color-bg) var(--color-bg-gradient) no-repeat fixed;
   color: var(--color-text);
   font-family: var(--font-body);
+  /* Titres en Playfair Medium : le navigateur ne fabrique ni gras ni italique. */
+  font-synthesis: none;
   font-size: 15px;
   line-height: 1.55;
   font-weight: 400;
@@ -117,7 +137,9 @@ button, input, select, textarea { font-family: var(--font-body); }
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--color-divider);
   background: var(--color-neutral-100); color: var(--color-text);
-  font-family: var(--font-body); font-weight: 600; font-size: 14.5px; line-height: 1.2; letter-spacing: .005em;
+  font-family: var(--font-body);
+  /* Titres en Playfair Medium : le navigateur ne fabrique ni gras ni italique. */
+  font-synthesis: none; font-weight: 500; font-size: 14.5px; line-height: 1.2; letter-spacing: .005em;
   text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
 }
@@ -166,12 +188,13 @@ button, input, select, textarea { font-family: var(--font-body); }
 .input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
 .input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field > label { font-size: 12.5px; color: var(--color-neutral-700); font-weight: 600; }
+.field > label { font-size: 11.5px; color: var(--color-neutral-700); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
 
 /* — tags — */
 .tag {
-  display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600;
-  letter-spacing: 0.02em; padding: 4px 11px; border-radius: 999px;
+  display: inline-flex; align-items: center; font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px;
+  background: var(--color-label-bg); color: var(--color-label);
 }
 
 .text-muted { color: var(--color-neutral-600); }

@@ -1,3 +1,4 @@
+import wordmark from '../assets/wordmark-yogella.webp'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/AuthContext'
 import { usePlans, usePrograms, usePractice } from '../lib/hooks'
@@ -34,7 +35,7 @@ export default function Home() {
   return (
     <div className="screen home-screen">
       <div className="home-top">
-        <div className="brand">Yogella</div>
+        <img className="brand" src={wordmark} alt="Yogella" />
         <NotificationBell />
       </div>
 

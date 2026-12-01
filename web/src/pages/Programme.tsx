@@ -28,21 +28,21 @@ export default function Programme() {
       </div>
       <div className="sheet">
         <div>
-          <div className="text-muted" style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-accent)' }}>
+          <div className="text-muted" style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-label)' }}>
             Programme
           </div>
           <h1 style={{ fontSize: 26, margin: '6px 0 8px' }}>{program.title}</h1>
           <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.5, color: 'var(--color-neutral-700)' }}>{program.description}</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          <span className="tag" style={{ background: 'var(--color-neutral-100)', color: 'var(--color-neutral-800)' }}>
+          <span className="tag">
             {program.sessions.length} séance{program.sessions.length > 1 ? 's' : ''}
           </span>
-          <span className="tag" style={{ background: 'var(--color-neutral-100)', color: 'var(--color-neutral-800)' }}>
+          <span className="tag">
             {program.sessions.reduce((n, s) => n + s.durationMin, 0)} min au total
           </span>
           {program.sessions.length > 0 && (
-            <span className="tag" style={{ background: 'var(--color-accent-2-100)', color: 'var(--color-accent-2-800)' }}>
+            <span className="tag">
               {program.sessions.filter((s) => s.done).length}/{program.sessions.length} terminée{program.sessions.filter((s) => s.done).length > 1 ? 's' : ''}
             </span>
           )}

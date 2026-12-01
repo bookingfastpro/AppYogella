@@ -1,3 +1,4 @@
+import wordmark from '../../assets/wordmark-yogella.webp'
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -33,7 +34,7 @@ export default function AdminLayout() {
             <IconChevronLeft size={18} />
           </button>
           <div className="adm-brand">
-            <span className="brand">Yogella</span>
+            <img className="brand" src={wordmark} alt="Yogella" />
             <span className="adm-tag">Admin</span>
           </div>
           <SectionMenu />
