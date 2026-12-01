@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { ProgramSummary } from '../lib/api'
 import { IconArrowRight, IconLayers, IconLock } from './icons'
@@ -10,12 +11,14 @@ import { IconArrowRight, IconLayers, IconLock } from './icons'
  */
 export function ProgramCard({ program, variant = 'overlay' }: { program: ProgramSummary; variant?: 'overlay' | 'stacked' }) {
   const navigate = useNavigate()
+  // Image introuvable (fichier supprimé du serveur) : on montre l'aplat plutôt qu'une image cassée.
+  const [broken, setBroken] = useState(false)
   const sessions = `${program.sessionCount} séance${program.sessionCount > 1 ? 's' : ''}`
   const kind = program.isRoutine ? 'Routine' : 'Programme'
   const meta = [sessions, program.totalDurationMin > 0 && `${program.totalDurationMin} min`].filter(Boolean).join(' · ')
 
-  const cover = program.coverUrl ? (
-    <img className="pcard-img" src={program.coverUrl} alt="" loading="lazy" />
+  const cover = program.coverUrl && !broken ? (
+    <img className="pcard-img" src={program.coverUrl} alt="" loading="lazy" onError={() => setBroken(true)} />
   ) : (
     <span className="pcard-fallback" aria-hidden="true">
       <IconLayers size={34} />
