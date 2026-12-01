@@ -1806,9 +1806,13 @@ button.notif-item-btn:hover .notif-item-link svg { transform: translateX(3px); }
   .app-main:has(> .app-sheet-page) .sheet { padding-bottom: 40px; }
   .app-sheet-page { max-width: 880px; margin-inline: auto; width: 100%; }
 
-  /* La feuille d'édition devient une boîte de dialogue centrée. */
-  .edit-sheet-backdrop { align-items: center; }
-  .edit-sheet { max-width: 540px; border-radius: 28px; padding-bottom: 20px; box-shadow: 0 30px 60px -20px rgba(58, 35, 24, .45); animation-name: sheet-pop; }
+}
+
+/* Dès qu'il y a la place (grand mobile, tablette, desktop), la feuille d'édition
+   devient une boîte de dialogue centrée au lieu d'un panneau étroit en bas. */
+@media (min-width: 600px) {
+  .edit-sheet-backdrop { align-items: center; padding: 24px; }
+  .edit-sheet { max-width: 540px; max-height: calc(100dvh - 48px); border-radius: 28px; padding-bottom: 20px; box-shadow: 0 30px 60px -20px rgba(58, 35, 24, .45); animation-name: sheet-pop; }
   .edit-sheet-handle { display: none; }
 }
 
