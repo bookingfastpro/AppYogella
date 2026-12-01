@@ -203,3 +203,18 @@ button, input, select, textarea { font-family: var(--font-body); }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
+
+/* Comportement d'app native : un appui long sur un lien, un bouton ou une image
+   n'ouvre ni l'aperçu de lien ni le menu « Ouvrir dans un nouvel onglet », et
+   l'interface ne se sélectionne pas comme du texte. Les champs de saisie et le
+   texte des articles restent sélectionnables. */
+html {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+img, a { -webkit-user-drag: none; }
+input, textarea, select, [contenteditable="true"], .article-body {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text; user-select: text;
+}
