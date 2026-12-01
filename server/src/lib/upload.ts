@@ -54,3 +54,55 @@ export const uploadImage = multer({
 }).single("image");
 
 export const uploadDirPath = uploadDir;
+
+/*
+ * Stockage durable : le disque du conteneur est effacé à chaque redéploiement
+ * (sans volume Coolify, les images disparaissaient). Chaque fichier reçu est
+ * donc copié dans Supabase Storage (bucket public « media ») et c'est son URL
+ * publique qu'on enregistre. Sans configuration Supabase, ou si l'envoi échoue
+ * (ex. vidéo au-delà de la limite du projet), on garde l'ancien chemin local.
+ */
+const BUCKET = "media";
+let bucketReady: Promise<void> | null = null;
+
+function supabaseHeaders(): Record<string, string> | null {
+  const key = process.env.SUPABASE_SECRET_KEY;
+  return process.env.SUPABASE_URL && key ? { apikey: key, Authorization: `Bearer ${key}` } : null;
+}
+
+/** Crée le bucket public une fois ; « déjà existant » n'est pas une erreur. */
+function ensureBucket(headers: Record<string, string>): Promise<void> {
+  bucketReady ??= fetch(`${process.env.SUPABASE_URL}/storage/v1/bucket`, {
+    method: "POST",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({ id: BUCKET, name: BUCKET, public: true }),
+  }).then(async (res) => {
+    const body = await res.text();
+    if (!res.ok && !/already exists|Duplicate/i.test(body)) {
+      bucketReady = null;
+      throw new Error(`bucket ${res.status}: ${body}`);
+    }
+  });
+  return bucketReady;
+}
+
+/** URL à enregistrer pour un fichier reçu par multer. */
+export async function persistUpload(file: Express.Multer.File): Promise<string> {
+  const localUrl = `/uploads/${file.filename}`;
+  const headers = supabaseHeaders();
+  if (!headers) return localUrl;
+  try {
+    await ensureBucket(headers);
+    const res = await fetch(`${process.env.SUPABASE_URL}/storage/v1/object/${BUCKET}/${file.filename}`, {
+      method: "POST",
+      headers: { ...headers, "Content-Type": file.mimetype, "Cache-Control": "max-age=31536000" },
+      body: await fs.openAsBlob(file.path),
+    });
+    if (!res.ok) throw new Error(`upload ${res.status}: ${await res.text()}`);
+    await fs.promises.unlink(file.path).catch(() => {});
+    return `${process.env.SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${file.filename}`;
+  } catch (err) {
+    console.error("Supabase Storage indisponible, fichier gardé en local :", err);
+    return localUrl;
+  }
+}

@@ -2,7 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { requireAdmin } from "../middleware/auth.js";
-import { uploadVideo, uploadImage } from "../lib/upload.js";
+import { uploadVideo, uploadImage, persistUpload } from "../lib/upload.js";
 import { parseYoutubeId, youtubeThumbnail } from "../lib/youtube.js";
 import { durationMin } from "../lib/courseSerialize.js";
 import { uniqueSlug } from "../lib/slug.js";
@@ -149,7 +149,7 @@ adminRouter.post("/uploads/video", (req, res) => {
   uploadVideo(req, res, (err) => {
     if (err) return res.status(400).json({ error: err.message });
     if (!req.file) return res.status(400).json({ error: "Aucun fichier reçu" });
-    res.status(201).json({ url: `/uploads/${req.file.filename}` });
+    persistUpload(req.file).then((url) => res.status(201).json({ url }));
   });
 });
 
@@ -157,7 +157,7 @@ adminRouter.post("/uploads/image", (req, res) => {
   uploadImage(req, res, (err) => {
     if (err) return res.status(400).json({ error: err.message });
     if (!req.file) return res.status(400).json({ error: "Aucun fichier reçu" });
-    res.status(201).json({ url: `/uploads/${req.file.filename}` });
+    persistUpload(req.file).then((url) => res.status(201).json({ url }));
   });
 });
 
